@@ -15,11 +15,11 @@ export const PriorityBadge = React.memo(({ priority }) => (
 ))
 
 export const StatusBadge = React.memo(({ status }) => (
-  <span className={`badge badge-${status}`}>{status.replace('_', ' ')}</span>
+  <span className={`badge badge-${status}`}>{status?.replace('_', ' ')}</span>
 ))
 
 export const RoleBadge = React.memo(({ role }) => (
-  <span className={`badge badge-${role}`}>{role}</span>
+  <span className={`badge badge-${role}`}>{role || ''}</span>
 ))
 
 export default Badge

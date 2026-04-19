@@ -48,9 +48,8 @@ export default function Dashboard() {
     if (isAdmin) fetchMembers().then(data => setMembers(data.slice(0, 5))).catch(console.error)
   }, [fetchStats, isAdmin])
 
-  // Real-time updates
+  // Real-time updates — single channel to avoid duplicate refresh cycles
   useRealtime('dashboard-tasks', 'tasks', null, fetchStats)
-  useRealtime('dashboard-activity', 'daily_activity', null, fetchStats)
 
   return (
     <>
